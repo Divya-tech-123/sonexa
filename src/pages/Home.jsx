@@ -24,90 +24,98 @@ const Home = () => {
 
   return (
     <div className="relative min-h-screen text-white">
-      {/* Immersive Hero Section - High Performance & High Visual Impact */}
-      <section className="relative h-[60vh] md:h-[70vh] flex flex-col justify-end p-8 md:p-16 overflow-hidden">
-        {/* Animated Background Mesh */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0b10] via-transparent to-transparent z-10" />
-          <motion.div 
-            animate={{ 
-              scale: [1, 1.1, 1],
-              opacity: [0.3, 0.5, 0.3]
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514525253361-bee8a187499b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center" 
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="space-y-[48px] md:space-y-[60px] lg:space-y-[72px] pb-[64px]"
+      >
+        {/* Hero Section: Editorial Design - 3-Tier Responsive */}
+        <section className="relative h-[400px] md:h-[520px] lg:h-[640px] rounded-[32px] md:rounded-[48px] lg:rounded-[64px] overflow-hidden group shadow-premium border border-white/5">
+          <div className="absolute inset-0 bg-[#0a0a0a]" />
+          <img 
+            src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2000" 
+            className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-[3s]" 
+            alt="Hero"
           />
-          <div className="absolute inset-0 bg-[#1ed760]/10 mix-blend-overlay" />
-        </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10" />
+          
+          <div className="relative z-20 h-full flex flex-col justify-end p-[24px] md:p-[56px] lg:p-[80px]">
+            <motion.div
+              initial={{ x: -20, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              <span className="text-[#1ed760] font-black text-[9px] md:text-[10px] lg:text-[11px] uppercase tracking-widest mb-[12px] md:mb-[20px] lg:mb-[24px] inline-block shadow-glow-green">Premium Experience</span>
+              <h1 className="text-4xl md:text-6xl lg:text-8xl font-black mb-[12px] md:mb-[20px] lg:mb-[24px] tracking-tight-heading leading-[1.1] md:leading-[1.0] lg:leading-[0.9] text-white">
+                SONEXA <br/><span className="italic text-white/40">COLLECTIVE</span>
+              </h1>
+              <p className="text-[13px] md:text-[16px] lg:text-[18px] text-white/50 font-medium max-w-2xl mb-[24px] md:mb-[40px] lg:mb-[48px] leading-relaxed">
+                Experience sound like never before. High-fidelity audio, exclusive creator drops, and seamless cross-device streaming.
+              </p>
+              <div className="flex flex-wrap gap-[10px] md:gap-[16px]">
+                <motion.button 
+                  whileHover={{ scale: 1.03, boxShadow: "0 0 30px rgba(30, 215, 96, 0.4)" }}
+                  whileTap={{ scale: 0.97 }}
+                  className="btn-primary !h-[44px] md:!h-[56px] !px-[20px] md:!px-[32px] !text-[10px] md:!text-[14px]"
+                >
+                  <Play size={20} fill="black" /> START LISTENING
+                </motion.button>
+                <motion.button 
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="btn-secondary !h-[44px] md:!h-[56px] !px-[20px] md:!px-[32px] !text-[10px] md:!text-[14px]"
+                >
+                  EXPLORE PLANS
+                </motion.button>
+              </div>
+            </motion.div>
+          </div>
+        </section>
 
-        <div className="relative z-10 max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-xl border border-white/10 rounded-full text-[10px] font-black uppercase tracking-[0.2em] mb-6">
-              <Sparkles size={14} className="text-[#1ed760]" fill="currentColor" />
-              Featured Release
-            </div>
-            <h1 className="text-6xl md:text-8xl font-black tracking-tighter mb-4 leading-none">
-              {getGreeting()}, <br />
-              <span className="text-[#1ed760]">Sonexa Premium.</span>
-            </h1>
-            <p className="text-xl text-[#b3b3b3] font-medium max-w-2xl mb-10 leading-relaxed">
-              Experience sound like never before. High-fidelity audio, exclusive creator drops, and seamless cross-device streaming.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <button className="bg-[#1ed760] text-black px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-105 hover:bg-[#1db954] active:scale-95 transition-all shadow-2xl shadow-[#1ed760]/20 flex items-center gap-3 group">
-                <Play size={20} fill="black" /> START LISTENING
-              </button>
-              <button className="bg-white/5 backdrop-blur-xl border border-white/10 text-white px-10 py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-white/10 active:scale-95 transition-all">
-                EXPLORE PLANS
-              </button>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <div className="px-8 md:px-16 space-y-24 mt-16 pb-32">
-        {/* Dynamic Bentō Grid for Categories */}
+        {/* Bento Grid: Categories (Luxury Polish) */}
         <section>
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <p className="text-[#1ed760] text-xs font-black uppercase tracking-[0.3em] mb-2">Curated Collections</p>
-              <h2 className="text-4xl font-black tracking-tight">Explore Categories</h2>
-            </div>
-            <button className="text-sm font-bold text-[#b3b3b3] hover:text-white transition-colors flex items-center gap-2 group">
-              View all <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+          <div className="flex items-center justify-between mb-[24px] md:mb-[40px] lg:mb-[48px]">
+             <h2 className="text-[28px] md:text-[36px] lg:text-[40px] font-black tracking-tight-heading text-white">Explore</h2>
+             <motion.button 
+              whileHover={{ x: 5 }}
+              className="text-[#1ed760] font-black text-[10px] md:text-[11px] uppercase tracking-widest flex items-center gap-[8px]"
+             >
+                View All <ArrowRight size={16} />
+             </motion.button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-[600px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-[16px] md:gap-[24px] lg:gap-[32px] h-auto lg:h-[650px]">
              {[
-               { name: 'Top Hits', color: 'from-emerald-600/80 to-emerald-900', icon: <TrendingUp size={24} />, image: 'https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=800', span: 'md:col-span-2 md:row-span-2' },
-               { name: 'Podcasts', color: 'from-blue-600/80 to-blue-900', icon: <Headphones size={24} />, image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=800', span: 'md:col-span-2 md:row-span-1' },
-               { name: 'New Releases', color: 'from-purple-600/80 to-purple-900', icon: <Sparkles size={24} />, image: 'https://images.unsplash.com/photo-1459749411177-042180ce673c?q=80&w=800', span: 'md:col-span-1 md:row-span-1' },
-               { name: 'Creators', color: 'from-orange-600/80 to-orange-900', icon: <User size={24} />, image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800', span: 'md:col-span-1 md:row-span-1' },
+               { name: 'Top Hits', color: 'from-emerald-600/60 to-black', icon: <TrendingUp size={28} />, image: 'https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=800', span: 'md:col-span-2 lg:col-span-2 lg:row-span-2 h-[240px] md:h-[300px] lg:h-full' },
+               { name: 'Podcasts', color: 'from-blue-600/60 to-black', icon: <Headphones size={28} />, image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=800', span: 'md:col-span-1 lg:col-span-2 lg:row-span-1 h-[180px] md:h-[240px] lg:h-full' },
+               { name: 'New Releases', color: 'from-purple-600/60 to-black', icon: <Sparkles size={28} />, image: 'https://images.unsplash.com/photo-1459749411177-042180ce673c?q=80&w=800', span: 'md:col-span-1 lg:col-span-1 lg:row-span-1 h-[180px] md:h-[240px] lg:h-full' },
+               { name: 'Creators', color: 'from-orange-600/60 to-black', icon: <User size={28} />, image: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=800', span: 'md:col-span-1 lg:col-span-1 lg:row-span-1 h-[180px] md:h-[240px] lg:h-full' },
              ].map((cat, i) => (
                <motion.div 
                  key={i} 
-                 whileHover={{ y: -8 }}
-                 className={`${cat.span} group relative rounded-[2.5rem] overflow-hidden cursor-pointer shadow-2xl border border-white/5 transition-all duration-500`}
+                 whileHover={{ y: -12, scale: 1.01 }}
+                 className={`${cat.span} group relative rounded-[32px] md:rounded-[48px] overflow-hidden cursor-pointer shadow-premium border border-white/5 transition-all duration-700`}
                >
-                 <img src={cat.image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="" />
-                 <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-70 group-hover:opacity-50 transition-all duration-500`} />
+                 <img src={cat.image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110" alt="" />
+                 <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-80 group-hover:opacity-60 transition-all duration-700`} />
                  
-                 <div className="absolute inset-0 p-10 flex flex-col justify-between z-10">
-                    <div>
-                       <div className="w-12 h-12 bg-white/10 backdrop-blur-xl rounded-2xl flex items-center justify-center mb-4 border border-white/10">
-                          {React.cloneElement(cat.icon, { size: 24, className: "text-white" })}
+                 <div className="absolute inset-0 p-[24px] md:p-[40px] flex flex-col justify-between z-10">
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.1 }}
+                    >
+                       <div className="w-[44px] h-[44px] md:w-[56px] md:h-[56px] lg:w-[64px] lg:h-[64px] bg-white/10 backdrop-blur-3xl rounded-[14px] md:rounded-[18px] lg:rounded-[20px] flex items-center justify-center mb-[12px] md:mb-[24px] lg:mb-[32px] border border-white/10 shadow-premium">
+                          {React.cloneElement(cat.icon, { size: 24, className: "text-white shadow-glow-white" })}
                        </div>
-                       <h3 className="text-3xl font-black tracking-tighter leading-none">{cat.name}</h3>
-                    </div>
-                    <div className="flex items-center gap-2 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity translate-y-4 group-hover:translate-y-0 duration-500">
-                       Listen Now <ArrowRight size={16} />
+                       <h3 className="text-[24px] md:text-[36px] lg:text-[44px] font-black tracking-tight-heading leading-none">{cat.name}</h3>
+                    </motion.div>
+                    <div className="flex items-center gap-[12px] text-[11px] font-black uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all translate-y-4 group-hover:translate-y-0 duration-500">
+                       Listen Now <ArrowRight size={16} className="text-[#1ed760]" />
                     </div>
                  </div>
+                 {/* Cinematic Glass Shimmer */}
+                 <div className="absolute inset-0 z-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent w-[300%] h-full -translate-x-full group-hover:animate-shimmer pointer-events-none" />
                </motion.div>
              ))}
           </div>
@@ -115,51 +123,63 @@ const Home = () => {
 
         {/* Section: Trending Now */}
         <section>
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl font-black tracking-tight">Trending Now</h2>
-            <button className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-all">
-               <TrendingUp size={20} className="text-[#1ed760]" />
-            </button>
+          <div className="flex items-center justify-between mb-[32px] md:mb-[48px]">
+            <h2 className="text-[32px] md:text-[40px] font-black tracking-tight-heading">Trending Now</h2>
+            <div className="w-[40px] h-[40px] md:w-[48px] md:h-[48px] rounded-full border border-white/10 flex items-center justify-center bg-white/[0.02] hover:bg-white/[0.05] transition-all cursor-pointer group shadow-premium">
+               <TrendingUp size={20} className="text-[#1ed760] group-hover:scale-110 transition-transform" />
+            </div>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[16px] md:gap-[32px]">
             {songs.map((item) => (
               <ContentCard key={item.id} item={item} />
             ))}
           </div>
         </section>
 
-        {/* Exclusive Feature Card */}
-        <section className="relative h-[400px] rounded-[3.5rem] overflow-hidden group shadow-2xl">
+        {/* Exclusive Feature Card (Luxury Redesign) */}
+        <section className="relative h-[350px] md:h-[500px] rounded-[32px] md:rounded-[64px] overflow-hidden group shadow-premium border border-white/5">
            <img 
             src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=2000&auto=format&fit=crop" 
-            className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105" 
+            className="absolute inset-0 w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-75 transition-all duration-[2s] group-hover:scale-105" 
             alt="" 
            />
-           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/60 to-transparent z-10" />
-           <div className="relative z-20 h-full flex flex-col justify-center p-12 md:p-20">
-              <span className="text-[#1ed760] font-black text-xs uppercase tracking-[0.5em] mb-4">Marketplace</span>
-              <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-6 max-w-xl leading-none">Collect the Sounds <br /> of Tomorrow.</h2>
-              <p className="text-[#b3b3b3] font-medium max-w-md mb-8">Own exclusive audio assets from your favorite creators in our blink-speed marketplace.</p>
-              <button 
-                onClick={() => navigate('/marketplace')}
-                className="w-fit bg-white text-black px-8 py-4 rounded-2xl font-black text-sm uppercase tracking-widest hover:scale-105 transition-all flex items-center gap-3"
-              >
-                VISIT MARKETPLACE <ArrowRight size={20} />
-              </button>
+           <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-10" />
+           <div className="relative z-20 h-full flex flex-col justify-center p-[32px] md:p-[80px]">
+              <span className="text-[#1ed760] font-black text-[10px] md:text-[11px] uppercase tracking-widest mb-[16px] md:mb-[24px] inline-block shadow-glow-green">Marketplace</span>
+              <h2 className="text-3xl md:text-7xl font-black mb-[16px] md:mb-[32px] tracking-tight-heading text-white">OWN YOUR <br/>FAVORITE BEATS</h2>
+              <p className="text-[14px] md:text-[18px] text-white/50 font-medium max-w-xl mb-[32px] md:mb-[48px] leading-relaxed">
+                 The first decentralized music marketplace. Buy limited edition digital vinyls, trade tracks, and support your favorite creators directly.
+              </p>
+              <div className="flex gap-[16px]">
+                <motion.button 
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="btn-primary"
+                >
+                  ENTER MARKETPLACE
+                </motion.button>
+              </div>
            </div>
         </section>
 
+        {/* Section: New Releases */}
         <section>
-          <div className="flex items-center justify-between mb-10">
-            <h2 className="text-3xl font-black tracking-tight">Narrative Gems</h2>
+          <div className="flex items-center justify-between mb-[32px] md:mb-[48px]">
+            <h2 className="text-[32px] md:text-[40px] font-black tracking-tight-heading">New Drops</h2>
+            <motion.button 
+              whileHover={{ x: 5 }}
+              className="text-[#1ed760] font-black text-[10px] md:text-[11px] uppercase tracking-widest flex items-center gap-[8px]"
+            >
+              Discover More <ArrowRight size={16} />
+            </motion.button>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
-            {audiobooks.map((item) => (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[16px] md:gap-[32px]">
+            {songs.map((item) => (
               <ContentCard key={item.id} item={item} />
             ))}
           </div>
         </section>
-      </div>
+      </motion.div>
     </div>
   );
 };

@@ -17,17 +17,17 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#050505] relative overflow-hidden">
-      {/* Dynamic Background Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#1ed760]/10 blur-[120px] rounded-full" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600/5 blur-[120px] rounded-full" />
+    <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+      {/* Cinematic Local Accents */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-orange-600/10 blur-[120px] rounded-full" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#2a1b0a]/20 blur-[120px] rounded-full" />
 
       <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
         className="w-full max-w-md z-10"
       >
-        <div className="bg-[#121212] border border-white/5 rounded-[3rem] p-10 md:p-12 shadow-2xl backdrop-blur-xl">
+        <div className="bg-black/40 border border-white/10 rounded-[3rem] p-10 md:p-12 shadow-[0_30px_60px_rgba(0,0,0,0.5)] backdrop-blur-3xl">
           <div className="flex flex-col items-center mb-10 text-center">
             <div className="w-16 h-16 bg-[#1ed760] rounded-2xl flex items-center justify-center shadow-lg shadow-[#1ed760]/30 mb-6">
               <Headphones size={36} className="text-black" />

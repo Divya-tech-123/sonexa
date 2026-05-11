@@ -32,7 +32,19 @@ const ReadMode = () => {
   if (!item) return <div className="p-8 text-center text-white bg-[#0f172a] min-h-screen">Manuscript not found</div>;
 
   return (
-    <div className={`min-h-screen transition-colors duration-700 ease-in-out ${isDarkMode ? 'bg-[#0f172a] text-[#94a3b8]' : 'bg-[#f8fafc] text-slate-900'}`}>
+    <div className={`min-h-screen transition-colors duration-700 ease-in-out ${isDarkMode ? 'bg-[#050505] text-[#94a3b8]' : 'bg-[#f8fafc] text-slate-900'}`}>
+      {/* Cinematic Background Layer for Read Mode (Dark Only) */}
+      {isDarkMode && (
+        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a0f05] via-black to-black opacity-40" />
+          <motion.div 
+            animate={{ opacity: [0.1, 0.15, 0.1] }}
+            transition={{ duration: 5, repeat: Infinity }}
+            className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-orange-600/5 blur-[120px] rounded-full"
+          />
+        </div>
+      )}
+
       {/* Kindle-Style Immersive Header */}
       <AnimatePresence>
         {isHeaderVisible && (
@@ -41,7 +53,7 @@ const ReadMode = () => {
             animate={{ y: 0 }}
             exit={{ y: -100 }}
             className={`fixed top-0 left-0 right-0 z-50 px-8 md:px-16 py-8 flex items-center justify-between transition-colors duration-500 border-b ${
-              isDarkMode ? 'bg-[#0f172a]/90 border-white/5' : 'bg-white/90 border-slate-200'
+              isDarkMode ? 'bg-black/80 border-white/5' : 'bg-white/90 border-slate-200'
             } backdrop-blur-xl`}
           >
             <div className="flex items-center gap-8">

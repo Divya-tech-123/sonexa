@@ -30,7 +30,7 @@ const Search = () => {
   }, [searchQuery]);
 
   return (
-    <div className="relative p-6 md:p-8 min-h-screen">
+    <div className="relative p-4 md:p-6 lg:p-8 min-h-screen">
       {/* Sticky Search Input (Spotify Style) */}
       <div className="sticky top-16 z-30 py-4 -mx-6 px-6 bg-gradient-to-b from-[#050505] to-transparent">
         <div className="relative group max-w-md">
@@ -39,8 +39,8 @@ const Search = () => {
           </div>
           <input 
             type="text" 
-            placeholder="What do you want to listen to?" 
-            className="w-full bg-[#242424] hover:bg-[#2a2a2a] border-none py-3 pl-12 pr-10 rounded-full text-sm font-medium text-white placeholder:text-[#b3b3b3] outline-none transition-all focus:ring-2 focus:ring-white/20"
+            placeholder="Search songs, artists..." 
+            className="w-full bg-[#242424] hover:bg-[#2a2a2a] border-none py-3 pl-12 pr-10 rounded-full text-xs md:text-sm font-medium text-white placeholder:text-[#b3b3b3] outline-none transition-all focus:ring-2 focus:ring-[#1ed760]/20"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -59,15 +59,15 @@ const Search = () => {
       <div className="mt-8">
         {!searchQuery ? (
           <>
-            <h2 className="text-2xl font-bold mb-6">Browse all</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black mb-[24px] md:mb-[32px] tracking-tight text-white">Browse all</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-[12px] md:gap-[20px] lg:gap-[24px]">
               {categories.map((cat, i) => (
                 <div 
                   key={i}
-                  className={`${cat.color} aspect-square rounded-xl p-4 relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform shadow-lg group`}
+                  className={`${cat.color} aspect-square rounded-[16px] md:rounded-[20px] lg:rounded-[24px] p-4 md:p-5 lg:p-6 relative overflow-hidden cursor-pointer hover:scale-[1.02] transition-transform shadow-lg group border border-white/5`}
                 >
-                  <h3 className="text-xl md:text-2xl font-black tracking-tighter leading-tight relative z-10">{cat.name}</h3>
-                  <div className="absolute -bottom-2 -right-4 w-24 h-24 rotate-[25deg] shadow-2xl transition-transform group-hover:scale-110">
+                  <h3 className="text-lg md:text-xl lg:text-2xl font-black tracking-tighter leading-tight relative z-10 text-white">{cat.name}</h3>
+                  <div className="absolute -bottom-2 -right-4 w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rotate-[25deg] shadow-2xl transition-transform group-hover:scale-110">
                     <img src={cat.img} alt="" className="w-full h-full object-cover rounded-md" />
                   </div>
                 </div>

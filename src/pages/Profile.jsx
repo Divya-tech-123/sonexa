@@ -29,10 +29,10 @@ const Profile = () => {
   ];
 
   return (
-    <div className="p-8 md:p-12 pb-32">
+    <div className="p-4 md:p-12 pb-32">
       {/* Profile Header - Clean & Minimal */}
-      <div className="flex flex-col md:flex-row items-center gap-10 mb-20">
-        <div className="w-40 h-40 bg-[#1e293b] rounded-full flex items-center justify-center border-4 border-[#0f172a] shadow-2xl overflow-hidden relative group">
+      <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10 mb-12 md:mb-20">
+        <div className="w-32 h-32 md:w-40 md:h-40 bg-[#1e293b] rounded-full flex items-center justify-center border-4 border-[#0f172a] shadow-2xl overflow-hidden relative group">
            <UserIcon size={64} className="text-[#94a3b8]" />
            <div className="absolute inset-0 bg-[#22c55e]/10 opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
@@ -43,10 +43,10 @@ const Profile = () => {
               Gold Member
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-4 tracking-tighter text-white">
+          <h1 className="text-4xl md:text-7xl font-black mb-2 md:mb-4 tracking-tighter text-white">
             {user?.name || 'Jane Doe'}
           </h1>
-          <p className="text-[#94a3b8] font-medium mb-6">{user?.email || 'jane@sonexa.io'}</p>
+          <p className="text-[14px] md:text-lg text-[#94a3b8] font-medium mb-4 md:mb-6">{user?.email || 'jane@sonexa.io'}</p>
           
           <button 
             onClick={handleLogout}
@@ -82,7 +82,7 @@ const Profile = () => {
       </div>
 
       {/* Content Area - Grid Layout */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-8">
         {activeTab === 'purchased' && (
           purchasedItems.length > 0 ? (
             purchasedItems.map(item => <ContentCard key={item.id} item={item} />)
